@@ -773,9 +773,9 @@ const EXTRA_RU = {
 const NAV = [
   { h: 'navWork', ids: ['ozon', 'lamoda', 'sber', 'simetra'] },
   { h: 'navOwn', ids: [], links: [['Podborka.co', 'https://podborka.co/']] },
-  { h: 'navMore', ids: ['about', 'cv', 'contacts'], ext: { cv: '' } }, // cv — отдельная страница на этом домене, ссылку добавим позже
+  { h: 'navMore', ids: ['about', 'contacts', 'cv'], ext: { cv: '' } }, // cv — отдельная страница на этом домене, ссылку добавим позже
 ];
-const ALL = NAV.flatMap(g => g.ids.filter(id => !(g.ext && id in g.ext)));
+const ALL = NAV.flatMap(g => g.ids);
 const isHome = id => id === 'home';
 // отдельные контакты засчитываются во вкладку «Контакты»
 const ALIAS = { mail: 'contacts', telegram: 'contacts', linkedin: 'contacts' };
@@ -1209,6 +1209,7 @@ function buildNav() {
       if (g.ext && id in g.ext) { // пункт-ссылка на другую страницу
         const a = h('a', 'item ext', `<span class="dot"></span>${id.toUpperCase()}<span class="meta">${ICON.arrow}</span>`);
         if (g.ext[id]) { a.href = g.ext[id]; a.target = '_blank'; a.rel = 'noopener'; } else a.setAttribute('aria-disabled', 'true');
+        a.dataset.id = id; a.addEventListener('click', () => markSeen(id)); // открыл CV — засчитываем в «Контекст изучен»
         return items.append(a);
       }
       const b = h('button', 'item', `<span class="dot"></span>${R[id].title}<span class="meta"><span>${R[id].meta || ''}</span></span>`);
