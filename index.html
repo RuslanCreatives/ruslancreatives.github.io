@@ -70,6 +70,7 @@ svg { flex-shrink: 0; }
 .item:hover { background: var(--soft); color: var(--text); }
 .item.active { background: var(--soft); color: var(--text); }
 .item.ext { text-decoration: none; }
+.item.ext[aria-disabled] { cursor: default; }
 .item.ext .meta { display: flex; }
 .item.ext:hover .meta { color: var(--text); }
 .item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; transition: background .3s; }
@@ -372,7 +373,7 @@ svg { flex-shrink: 0; }
   .doc { grid-template-columns: 90px 1fr; }
   .contact { flex-wrap: wrap; }
   .contact .btn { margin-left: 0; width: 100%; justify-content: center; }
-  .contact-acts { margin-left: 0; width: 100%; flex-direction: column; }
+  .contact-acts { margin-left: 0; width: 100%; flex-direction: column-reverse; }
   .follow { margin-left: 0; }
   .disclaimer { display: none; }
 }
@@ -716,7 +717,7 @@ const R_RU = {
     title: 'Все работы', q: 'Покажи все работы', hidden: true,
     think: ['Собираю все кейсы в одном месте'],
     blocks: [{ t: 'projects' }],
-    follow: ['ozon', 'lamoda', 'cv'],
+    follow: ['ozon', 'lamoda', 'contacts'],
   },
   contacts: {
     title: 'Контакты', q: 'Как с тобой связаться?',
@@ -727,7 +728,7 @@ const R_RU = {
       { t: 'email' },
       { t: 'contact', kind: 'li' },
     ],
-    follow: ['cv', 'about', 'ozon'],
+    follow: ['about', 'ozon'],
   },
   mail: {
     title: 'Почта', q: 'Хочу написать на почту', group: 'contact',
@@ -737,7 +738,7 @@ const R_RU = {
       { t: 'p', h: 'Пишите на почту — про вакансии, проекты или чтобы просто познакомиться.' },
       { t: 'email' },
     ],
-    follow: ['telegram', 'cv'],
+    follow: ['telegram', 'about'],
   },
   telegram: {
     title: 'Telegram', q: 'Есть Telegram?', group: 'contact',
@@ -747,7 +748,7 @@ const R_RU = {
       { t: 'p', h: 'Самый быстрый способ — Telegram. Пишите про вакансии, AI-продукты или просто чтобы обсудить интерфейсы.' },
       { t: 'contact', kind: 'tg' },
     ],
-    follow: ['mail', 'linkedin', 'cv'],
+    follow: ['mail', 'linkedin'],
   },
   linkedin: {
     title: 'LinkedIn', q: 'Есть LinkedIn?', group: 'contact',
@@ -757,17 +758,7 @@ const R_RU = {
       { t: 'p', h: 'Конечно, там вся история работы и рекомендации.' },
       { t: 'contact', kind: 'li' },
     ],
-    follow: ['telegram', 'cv'],
-  },
-  cv: {
-    title: 'CV', q: 'Можно CV?', group: 'about',
-    think: ['Ищу последнюю версию резюме', 'Проверяю, что она правда последняя'],
-    blocks: [
-      { t: 'tool', name: 'fetch_document', arg: 'ruslan_cv.pdf' },
-      { t: 'p', h: 'Держите — всё на одной странице:' },
-      { t: 'cv' },
-    ],
-    follow: ['contacts', 'about'],
+    follow: ['telegram', 'about'],
   },
 };
 // tool-only ответы для свободного ввода
@@ -782,9 +773,9 @@ const EXTRA_RU = {
 const NAV = [
   { h: 'navWork', ids: ['ozon', 'lamoda', 'sber', 'simetra'] },
   { h: 'navOwn', ids: [], links: [['Podborka.co', 'https://podborka.co/']] },
-  { h: 'navMore', ids: ['about', 'cv', 'contacts'] },
+  { h: 'navMore', ids: ['about', 'cv', 'contacts'], ext: { cv: '' } }, // cv — отдельная страница на этом домене, ссылку добавим позже
 ];
-const ALL = NAV.flatMap(g => g.ids);
+const ALL = NAV.flatMap(g => g.ids.filter(id => !(g.ext && id in g.ext)));
 const isHome = id => id === 'home';
 // отдельные контакты засчитываются во вкладку «Контакты»
 const ALIAS = { mail: 'contacts', telegram: 'contacts', linkedin: 'contacts' };
@@ -793,7 +784,7 @@ const ALIAS = { mail: 'contacts', telegram: 'contacts', linkedin: 'contacts' };
 const SLASH = [
   ['/about', 'cmdAbout', 'about'], ['/works', 'cmdWorks', 'works'],
   ['/ozon', 'cmdOzon', 'ozon'], ['/messenger', 'cmdMessenger', 'messenger'], ['/lamoda', 'cmdLamoda', 'lamoda'], ['/sber', 'cmdSber', 'sber'], ['/simetra', 'cmdSimetra', 'simetra'],
-  ['/cv', 'cmdCv', 'cv'], ['/contact', 'cmdContacts', 'contacts'], ['/theme', 'cmdTheme', '!theme'], ['/clear', 'cmdClear', '!clear'],
+  ['/contact', 'cmdContacts', 'contacts'], ['/theme', 'cmdTheme', '!theme'], ['/clear', 'cmdClear', '!clear'],
 ];
 
 // ===== state =====
@@ -1016,15 +1007,6 @@ const R_EN_TEXT = {
       { t: 'contact', kind: 'li' },
     ],
   },
-  cv: {
-    title: 'CV', q: 'Can I see your CV?',
-    think: ['Looking for the latest version of my CV', 'Checking it really is the latest'],
-    blocks: [
-      { t: 'tool', name: 'fetch_document', arg: 'ruslan_cv.pdf' },
-      { t: 'p', h: 'Here you go — all on one page:' },
-      { t: 'cv' },
-    ],
-  },
 };
 // поля без текста (group, meta, follow, hidden) — общие с русской версией
 const R_EN = Object.fromEntries(Object.entries(R_RU).map(([id, r]) => [id, { ...r, ...R_EN_TEXT[id] }]));
@@ -1224,6 +1206,11 @@ function buildNav() {
     head.onclick = () => grp.classList.toggle('closed');
     const items = h('div', 'items');
     g.ids.forEach(id => {
+      if (g.ext && id in g.ext) { // пункт-ссылка на другую страницу
+        const a = h('a', 'item ext', `<span class="dot"></span>${id.toUpperCase()}<span class="meta">${ICON.arrow}</span>`);
+        if (g.ext[id]) { a.href = g.ext[id]; a.target = '_blank'; a.rel = 'noopener'; } else a.setAttribute('aria-disabled', 'true');
+        return items.append(a);
+      }
       const b = h('button', 'item', `<span class="dot"></span>${R[id].title}<span class="meta"><span>${R[id].meta || ''}</span></span>`);
       b.dataset.id = id;
       b.onclick = () => open(id);
@@ -1313,7 +1300,6 @@ function route(text) {
   if (has('ламод', 'lamoda', 'seller', 'селлер', 'календар', 'акци', 'calendar', 'promo')) return 'lamoda';
   if (has('сбер', 'sber', 'triplex', 'триплекс', 'банк', 'bank')) return 'sber';
   if (has('симетр', 'simetra', 'ритм', 'ritm', 'транспорт', 'город', 'transport', 'traffic', 'city')) return 'simetra';
-  if (has('cv', 'резюме', 'resume', 'pdf')) return 'cv';
   if (has('почт', 'email', 'e-mail', 'mail', 'письм')) return 'mail';
   if (has('linkedin', 'линкед')) return 'linkedin';
   if (has('телеграм', 'telegram', 'tg', 'тг')) return 'telegram';
@@ -1586,8 +1572,6 @@ function renderBlock(b) {
       c.querySelector('[data-a=copy]').onclick = () => navigator.clipboard?.writeText(CONFIG.email).then(() => toast(t('addrCopied'))).catch(() => toast(t('copyFail')));
       return c;
     }
-    case 'cv': return h('div', 'card doc', `<div class="doc-page"><i class="h"></i><i class="a"></i><i></i><i></i><i style="width:80%"></i><i></i><i style="width:60%"></i><i></i><i></i><i style="width:70%"></i><i></i><i style="width:50%"></i></div>
-      <div><b>${t('cvTitle')}</b><small>${t('cvSub')}</small><a class="btn" href="${CONFIG.cv}" target="_blank" rel="noopener">${t('openCv')} ${ICON.arrow}</a></div>`);
   }
 }
 function activate(node, b) {
