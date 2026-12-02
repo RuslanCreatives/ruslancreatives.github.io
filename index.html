@@ -1274,7 +1274,8 @@ function showThread(id) {
   S.current = id;
   document.querySelectorAll('.thread').forEach(t => t.classList.toggle('show', t.id === 't-' + id));
   const hash = id === 'home' ? '' : '#' + id;
-  if (location.hash !== hash) history.replaceState(null, '', hash || location.pathname);
+  // каждый переход — отдельная запись в истории, чтобы «Назад» возвращал на прошлый кейс, а не уводил с сайта
+  if (location.hash !== hash) history[S.booted ? 'pushState' : 'replaceState'](null, '', hash || location.pathname + location.search);
   syncNav();
   setChips(isHome(id) || S.busy ? [] : (R[id] && R[id].follow) || []);
   const sc = $('#scroll');
@@ -1919,9 +1920,12 @@ document.title = t('docTitle');
 // старые адреса кейсов ведут на новые
 const OLD_IDS = { ozonmain: 'ozon', lamoda2: 'lamoda', ozon2: 'meet' };
 const hashId = () => { const id = location.hash.slice(1); return OLD_IDS[id] || id; };
-window.addEventListener('hashchange', () => { const id = hashId(); if (id !== S.current) open(id || 'home'); });
+const onNav = () => { const id = hashId(); const target = id && R[id] ? id : 'home'; if (target !== S.current && !(target === 'home' && S.current === 'free')) open(target); };
+window.addEventListener('hashchange', onNav);
+window.addEventListener('popstate', onNav);
 const startId = hashId();
 if (startId && R[startId]) open(startId);
+S.booted = true;
 </script>
 </body>
 </html>
