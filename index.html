@@ -139,6 +139,7 @@ svg { flex-shrink: 0; }
 .model-btn:hover { background: var(--soft); color: var(--text); }
 .model-menu { position: absolute; bottom: calc(100% + 8px); right: 0; width: 340px; z-index: 10; background: var(--elev); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 6px; opacity: 0; transform: translateY(6px); pointer-events: none; transition: .18s; }
 .model-menu.open { opacity: 1; transform: none; pointer-events: auto; }
+.sheet-bg { display: none; position: fixed; inset: 0; z-index: 9; background: rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .25s; }
 .model-opt { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px; }
 .model-opt:hover:not(:disabled) { background: var(--soft); }
 .model-opt b { font-weight: 600; font-size: 14px; }
@@ -400,7 +401,14 @@ svg { flex-shrink: 0; }
   .burger { background: var(--bg); border: 1px solid var(--line); }
   .composer-wrap { padding: 0 12px; }
   .composer { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
-  .model-menu { width: 284px; }
+  /* на телефоне выбор режима — выезжающая снизу панель */
+  .model-menu { position: fixed; left: 0; right: 0; bottom: 0; width: auto; border-radius: 20px 20px 0 0; border-width: 1px 0 0; padding: 24px 10px calc(12px + env(safe-area-inset-bottom, 0px)); opacity: 1; visibility: hidden; transform: translateY(100%); transition: transform .32s cubic-bezier(.2,.8,.2,1), visibility 0s .32s; }
+  .model-menu.open { visibility: visible; transform: none; transition: transform .32s cubic-bezier(.2,.8,.2,1); }
+  .model-menu::before { content: ""; position: absolute; top: 9px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--faint); opacity: .5; }
+  .model-opt { padding: 14px 12px; }
+  .sheet-bg { display: block; }
+  .composer-wrap:has(.model-menu.open) { z-index: 30; }
+  .composer-wrap:has(.model-menu.open) .sheet-bg { opacity: 1; pointer-events: auto; }
   .doc { grid-template-columns: 90px 1fr; }
   .contact { flex-wrap: wrap; }
   .contact .btn { margin-left: 0; width: 100%; justify-content: center; }
@@ -534,6 +542,7 @@ svg { flex-shrink: 0; }
             <span class="hint" data-i18n="hint">/ — команды</span>
             <div class="model-wrap">
               <button class="model-btn tool-btn" id="modelBtn"><span id="modelName">Размышление</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="sheet-bg"></div>
               <div class="model-menu" id="modelMenu">
                 <button class="model-opt" data-s="stream"><b data-i18n="modeThink">Размышление</b><small data-i18n="modeThinkD">Ответ печатается, видно ход мыслей</small><span class="check">✓</span></button>
                 <button class="model-opt" data-s="instant"><b data-i18n="modeFast">Быстро</b><small data-i18n="modeFastD">Ответ появляется сразу целиком</small><span class="check">✓</span></button>
@@ -1886,6 +1895,12 @@ function closeMenus() { $('#pmenu').classList.remove('open'); $('#modelMenu').cl
 $('#profileBtn').onclick = e => { e.stopPropagation(); $('#modelMenu').classList.remove('open'); $('#pmenu').classList.toggle('open'); };
 $('#modelBtn').onclick = e => { e.stopPropagation(); $('#pmenu').classList.remove('open'); $('#modelMenu').classList.toggle('open'); };
 document.addEventListener('click', e => { if (!e.target.closest('#pmenu, #modelMenu')) closeMenus(); });
+// панель режима на телефоне закрывается свайпом вниз
+(() => { const m = $("#modelMenu"); let y0 = null, dy = 0;
+  m.addEventListener("touchstart", e => { if (getComputedStyle(m).position !== "fixed") return; y0 = e.touches[0].clientY; dy = 0; m.style.transition = "none"; }, { passive: true });
+  m.addEventListener("touchmove", e => { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); m.style.transform = dy ? `translateY(${dy}px)` : ""; }, { passive: true });
+  m.addEventListener("touchend", () => { if (y0 === null) return; y0 = null; m.style.transition = m.style.transform = ""; if (dy > 60) closeMenus(); });
+})();
 function reset() {
   Object.keys(threads).forEach(k => { threads[k].remove(); delete threads[k]; });
   S.seen.clear(); store.set('seen', []); syncNav.ready = false; closeMenus(); open('home'); toast(t('cleared'));
