@@ -58,8 +58,7 @@ svg { flex-shrink: 0; }
 .logo .ver { font: 500 10px var(--mono); padding: 2px 6px; border-radius: 6px; background: var(--accent); color: var(--on-accent); }
 .icon-btn { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; color: var(--muted); }
 .icon-btn:hover { background: var(--soft); color: var(--text); }
-.new-chat { margin: 6px 12px 10px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--elev); font-weight: 500; transition: transform .15s; }
-.new-chat:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.new-chat { margin: 6px 12px 10px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--elev); font-weight: 500; }
 .new-chat kbd { margin-left: auto; font: 11px var(--mono); color: var(--faint); }
 .nav { flex: 1; overflow-y: auto; padding: 4px 12px 16px; scrollbar-width: thin; }
 .group-h { display: flex; align-items: center; gap: 6px; width: 100%; padding: 14px 10px 6px; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--faint); }
@@ -553,10 +552,10 @@ const R_RU = {
     think: ['Читаю запрос: «расскажи о себе»', 'Достаю 8 лет опыта из долговременной памяти', 'Вырезаю скучные части'],
     blocks: [
       { t: 'p', h: 'Привет! Я <b>Руслан</b> — продуктовый дизайнер. Больше 8 лет проектирую сложные интерфейсы для B2B, B2E и B2G: работал с <b>Ozon</b>, <b>Lamoda</b> и <b>Сбером</b>, а ещё сделал интерфейс продукта для правительства РФ.' },
-      { t: 'p', h: 'Моя суперсила — разбирать запутанные системы на понятные сценарии. Видеозвонки и мессенджер для десятков тысяч сотрудников, кабинет продавца маркетплейса, мониторинг транспорта целого города.' },
-      { t: 'stats', items: [['8', '+', 'лет в продуктовом дизайне'], ['4', '', 'компании: Ozon, Lamoda, Сбер, Simetra'], ['48', '%', 'перешли на новый Meet за 2 недели (было 10%)'], ['6', '%', 'рост участников акций в Lamoda']] },
-      { t: 'p', h: 'Сейчас я иду в сторону <mark>AI-продуктов</mark>: хочу проектировать интерфейсы, где человек и модель работают вместе. Этот сайт — мой маленький манифест на эту тему.' },
-      { t: 'tags', items: ['Product design', 'B2B / B2E / B2G', 'Research', 'Design systems', 'Web + Mobile', '→ AI UX'] },
+      { t: 'p', h: 'Моя суперсила — разбирать запутанные системы на понятные сценарии. В моём портфолио: видеозвонки и мессенджер для десятков тысяч сотрудников, кабинет продавца маркетплейса и мониторинг транспорта целого города.' },
+      { t: 'stats', items: [['8', '+', 'лет в продуктовом дизайне'], ['4', '', 'компании: Ozon, Lamoda, Сбер, Simetra']] },
+      { t: 'p', h: 'Сейчас я иду в сторону AI-продуктов: хочу проектировать интерфейсы, где человек и модель работают вместе. Этот сайт — мой маленький манифест на эту тему.' },
+      { t: 'tags', items: ['Product design', 'B2B', 'B2E', 'B2G', 'Research', 'Design systems', 'Web', 'Mobile', 'AI UX'] },
     ],
     follow: ['ozon', 'lamoda', 'contacts'],
   },
@@ -812,10 +811,10 @@ const R_EN_TEXT = {
     think: ['Reading the request: “tell me about yourself”', 'Pulling 8 years of experience from long-term memory', 'Cutting the boring parts'],
     blocks: [
       { t: 'p', h: 'Hi! I’m <b>Ruslan</b>, a product designer. For over 8 years I’ve been designing complex interfaces for B2B, B2E and B2G: I’ve worked with <b>Ozon</b>, <b>Lamoda</b> and <b>Sber</b>, and also designed a product interface for the Russian government.' },
-      { t: 'p', h: 'My superpower is breaking tangled systems down into clear scenarios: video calls and a messenger for tens of thousands of employees, a marketplace seller dashboard, traffic monitoring for an entire city.' },
-      { t: 'stats', items: [['8', '+', 'years in product design'], ['4', '', 'companies: Ozon, Lamoda, Sber, Simetra'], ['48', '%', 'switched to the new Meet in 2 weeks (up from 10%)'], ['6', '%', 'more promo participants at Lamoda']] },
-      { t: 'p', h: 'Now I’m moving towards <mark>AI products</mark>: I want to design interfaces where people and models work together. This site is my small manifesto on that.' },
-      { t: 'tags', items: ['Product design', 'B2B / B2E / B2G', 'Research', 'Design systems', 'Web + Mobile', '→ AI UX'] },
+      { t: 'p', h: 'My superpower is breaking tangled systems down into clear scenarios. My portfolio includes video calls and a messenger for tens of thousands of employees, a marketplace seller dashboard and traffic monitoring for an entire city.' },
+      { t: 'stats', items: [['8', '+', 'years in product design'], ['4', '', 'companies: Ozon, Lamoda, Sber, Simetra']] },
+      { t: 'p', h: 'Now I’m moving towards AI products: I want to design interfaces where people and models work together. This site is my small manifesto on that.' },
+      { t: 'tags', items: ['Product design', 'B2B', 'B2E', 'B2G', 'Research', 'Design systems', 'Web', 'Mobile', 'AI UX'] },
     ],
   },
   ozon: {
