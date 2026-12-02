@@ -101,10 +101,10 @@ svg { flex-shrink: 0; }
 .profile-btn:hover { background: var(--soft); }
 .ava { width: 36px; height: 36px; border-radius: 10px; background: var(--accent) center/cover; display: grid; place-items: center; font-weight: 700; color: var(--on-accent); flex-shrink: 0; }
 /* аватар — экран терминала (CRT) */
-.ava.crt { position: relative; overflow: hidden; background: #021116; isolation: isolate; }
-.ava.crt .crt-img { position: absolute; inset: 0; background: center/cover; filter: grayscale(1) contrast(1.45) brightness(.8) sepia(1) hue-rotate(150deg) saturate(2.6); animation: crtFlicker 5.3s steps(1) infinite, crtJitter 7.1s steps(1) infinite; }
-.ava.crt::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,12,16,.38) 0 1px, transparent 1px 2.5px), radial-gradient(ellipse 60% 66% at 50% 52%, transparent 55%, rgba(1,14,19,.92) 100%), linear-gradient(180deg, rgba(1,14,19,.55), transparent 30%); }
-.ava.crt::after { content: ''; position: absolute; left: 0; right: 0; top: -40%; height: 40%; z-index: 2; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(140,240,255,.22) 50%, transparent); mix-blend-mode: screen; animation: crtRoll 4.2s linear infinite; }
+.ava.crt { position: relative; overflow: hidden; background: #031408; isolation: isolate; }
+.ava.crt .crt-img { position: absolute; inset: 0; background: center/cover; filter: grayscale(1) contrast(1.45) brightness(.8) sepia(1) hue-rotate(78deg) saturate(2.4); animation: crtFlicker 5.3s steps(1) infinite, crtJitter 7.1s steps(1) infinite; }
+.ava.crt::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,16,5,.38) 0 1px, transparent 1px 2.5px), radial-gradient(ellipse 60% 66% at 50% 52%, transparent 55%, rgba(2,18,6,.92) 100%), linear-gradient(180deg, rgba(2,18,6,.55), transparent 30%); }
+.ava.crt::after { content: ''; position: absolute; left: 0; right: 0; top: -40%; height: 40%; z-index: 2; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(150,255,150,.22) 50%, transparent); mix-blend-mode: screen; animation: crtRoll 4.2s linear infinite; }
 @keyframes crtFlicker { 0%,100% { opacity: 1; } 7% { opacity: .82; } 8% { opacity: 1; } 31% { opacity: .9; } 32% { opacity: 1; } 55% { opacity: .7; } 56% { opacity: .95; } 57% { opacity: 1; } 78% { opacity: .88; } 79% { opacity: 1; } }
 @keyframes crtJitter { 0%,100% { transform: none; } 41% { transform: translateX(1.5px) skewX(-4deg); } 42% { transform: translateX(-1px); } 43% { transform: none; } 87% { transform: translateY(-1px) scaleY(1.04); } 88% { transform: none; } }
 @keyframes crtRoll { to { top: 100%; } }
