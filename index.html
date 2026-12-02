@@ -157,6 +157,15 @@ svg { flex-shrink: 0; }
 .lang button { padding: 3px 8px; border-radius: 7px; font: 500 12px var(--mono); letter-spacing: .04em; color: var(--faint); transition: background .2s, color .2s; }
 .lang button:hover { color: var(--text); }
 .lang button.on { background: var(--soft); color: var(--text); }
+.top-right { position: relative; }
+.lang-btn, .lang-menu { display: none; }
+.lang-menu { position: absolute; top: calc(100% + 8px); right: 0; min-width: 172px; z-index: 10; background: var(--elev); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 6px; opacity: 0; transform: translateY(-6px); pointer-events: none; transition: .18s; }
+.lang-menu.open { opacity: 1; transform: none; pointer-events: auto; }
+.lang-opt { display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px; border-radius: 10px; font-size: 14px; text-align: left; }
+.lang-opt:hover { background: var(--soft); }
+.lang-opt small { font: 500 11px var(--mono); letter-spacing: .04em; color: var(--faint); }
+.lang-opt .check { margin-left: auto; color: var(--accent-text); opacity: 0; }
+.lang-opt.on .check { opacity: 1; }
 
 .scroll { flex: 1; overflow-y: auto; scroll-behavior: smooth; min-height: 0; }
 .col { max-width: 760px; margin: 0 auto; padding: 56px 24px 40px; }
@@ -406,6 +415,10 @@ svg { flex-shrink: 0; }
   .side-head { margin-top: 12px; }
   .side-head .new-chat { min-height: 44px; }
   .new-chat kbd { display: none; }
+  /* язык на телефоне: кнопка 44px, как у меню, и выпадающий список */
+  .lang { display: none; }
+  .lang-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font: 500 13px var(--mono); letter-spacing: .04em; color: var(--text); }
+  .lang-menu { display: block; }
   .composer-wrap { padding: 0 12px; }
   .composer { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
   /* на телефоне выбор режима — выезжающая снизу панель */
@@ -477,6 +490,12 @@ svg { flex-shrink: 0; }
       <button class="icon-btn burger" id="openNav" data-i18n-aria="menu" aria-label="Меню"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
       <div class="top-right">
         <div class="lang" id="langSeg" role="group" aria-label="Язык / Language"><button data-l="ru" lang="ru">RU</button><button data-l="en" lang="en">EN</button></div>
+        <!-- на телефоне вместо RU/EN — кнопка с выпадающим списком -->
+        <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-label="Язык / Language"><span id="langCur">RU</span></button>
+        <div class="lang-menu" id="langMenu" role="menu">
+          <button class="lang-opt" data-l="ru" lang="ru">Русский <small>RU</small><span class="check">✓</span></button>
+          <button class="lang-opt" data-l="en" lang="en">English <small>EN</small><span class="check">✓</span></button>
+        </div>
       </div>
     </div>
 
@@ -1871,6 +1890,8 @@ function applyStatic() {
   // «Скачать CV» в меню профиля: файл на языке сайта, сразу скачивается
   const cvLink = $('#cvLink'); cvLink.href = CONFIG.cv[LANG]; cvLink.download = CONFIG.cv[LANG].split('/').pop();
   document.querySelectorAll('#langSeg button').forEach(b => { b.classList.toggle('on', b.dataset.l === LANG); b.setAttribute('aria-pressed', b.dataset.l === LANG); });
+  document.querySelectorAll(".lang-opt").forEach(b => b.classList.toggle("on", b.dataset.l === LANG));
+  $("#langCur").textContent = LANG.toUpperCase();
 }
 // записи грузим заранее, чтобы звук начинался сразу по клику
 const langAudio = {};
@@ -1898,10 +1919,12 @@ async function setLang(l) {
   if (isHome(cur)) document.title = t('docTitle');
 }
 document.querySelectorAll('#langSeg button').forEach(b => b.onclick = () => setLang(b.dataset.l));
-function closeMenus() { $('#pmenu').classList.remove('open'); $('#modelMenu').classList.remove('open'); }
-$('#profileBtn').onclick = e => { e.stopPropagation(); $('#modelMenu').classList.remove('open'); $('#pmenu').classList.toggle('open'); };
-$('#modelBtn').onclick = e => { e.stopPropagation(); $('#pmenu').classList.remove('open'); $('#modelMenu').classList.toggle('open'); };
-document.addEventListener('click', e => { if (!e.target.closest('#pmenu, #modelMenu')) closeMenus(); });
+document.querySelectorAll(".lang-opt").forEach(b => b.onclick = () => { closeMenus(); setLang(b.dataset.l); });
+function closeMenus() { $('#pmenu').classList.remove('open'); $('#modelMenu').classList.remove('open'); $("#langMenu").classList.remove("open"); }
+$("#langBtn").onclick = e => { e.stopPropagation(); const o = !$("#langMenu").classList.contains("open"); closeMenus(); $("#langMenu").classList.toggle("open", o); };
+$('#profileBtn').onclick = e => { e.stopPropagation(); $("#langMenu").classList.remove("open"); $('#modelMenu').classList.remove('open'); $('#pmenu').classList.toggle('open'); };
+$('#modelBtn').onclick = e => { e.stopPropagation(); $("#langMenu").classList.remove("open"); $('#pmenu').classList.remove('open'); $('#modelMenu').classList.toggle('open'); };
+document.addEventListener('click', e => { if (!e.target.closest("#pmenu, #modelMenu, #langMenu")) closeMenus(); });
 // панель режима на телефоне закрывается свайпом вниз
 (() => { const m = $("#modelMenu"); let y0 = null, dy = 0;
   m.addEventListener("touchstart", e => { if (getComputedStyle(m).position !== "fixed") return; y0 = e.touches[0].clientY; dy = 0; m.style.transition = "none"; }, { passive: true });
