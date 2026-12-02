@@ -409,7 +409,7 @@ svg { flex-shrink: 0; }
     <div class="ctx" id="ctx">
       <div class="ctx-row"><span data-i18n="ctx">Контекст изучен</span><span id="ctxNum">0%</span></div>
       <div class="ctx-bar"><i id="ctxBar"></i></div>
-      <div class="ctx-done"><span data-i18n="ctxDone">Вы знаете обо мне всё. Пора созвониться →</span> <a href="#telegram" class="inl" style="color:var(--accent-text)">Telegram</a></div>
+      <div class="ctx-done"><span data-i18n="ctxDone">Вы знаете обо мне всё. Пора созвониться →</span> <a href="https://t.me/design_ruslan" target="_blank" rel="noopener" class="inl" style="color:var(--accent-text)">Telegram</a></div>
     </div>
     <div class="profile">
       <div class="menu" id="pmenu">
@@ -751,17 +751,7 @@ const R_RU = {
       { t: 'p', h: 'Пишите на почту — про вакансии, проекты или чтобы просто познакомиться.' },
       { t: 'email' },
     ],
-    follow: ['telegram', 'about'],
-  },
-  telegram: {
-    title: 'Telegram', q: 'Есть Telegram?', group: 'contact',
-    think: ['Ищу самый быстрый канал связи'],
-    blocks: [
-      { t: 'tool', name: 'open_link', arg: 't.me/' + CONFIG.telegram },
-      { t: 'p', h: 'Самый быстрый способ — Telegram. Пишите про вакансии, AI-продукты или просто чтобы обсудить интерфейсы.' },
-      { t: 'contact', kind: 'tg' },
-    ],
-    follow: ['mail', 'linkedin'],
+    follow: ['contacts', 'about'],
   },
   linkedin: {
     title: 'LinkedIn', q: 'Есть LinkedIn?', group: 'contact',
@@ -771,7 +761,7 @@ const R_RU = {
       { t: 'p', h: 'Конечно, там вся история работы и рекомендации.' },
       { t: 'contact', kind: 'li' },
     ],
-    follow: ['telegram', 'about'],
+    follow: ['contacts', 'about'],
   },
 };
 // tool-only ответы для свободного ввода
@@ -998,15 +988,6 @@ const R_EN_TEXT = {
       { t: 'tool', name: 'compose_email', arg: CONFIG.email },
       { t: 'p', h: 'Email me — about jobs, projects or just to get acquainted.' },
       { t: 'email' },
-    ],
-  },
-  telegram: {
-    title: 'Telegram', q: 'Are you on Telegram?',
-    think: ['Looking for the fastest way to reach me'],
-    blocks: [
-      { t: 'tool', name: 'open_link', arg: 't.me/' + CONFIG.telegram },
-      { t: 'p', h: 'Telegram is the fastest way. Write about jobs, AI products or just to talk about interfaces.' },
-      { t: 'contact', kind: 'tg' },
     ],
   },
   linkedin: {
@@ -1318,7 +1299,7 @@ function route(text) {
   if (has('симетр', 'simetra', 'ритм', 'ritm', 'транспорт', 'город', 'transport', 'traffic', 'city')) return 'simetra';
   if (has('почт', 'email', 'e-mail', 'mail', 'письм')) return 'mail';
   if (has('linkedin', 'линкед')) return 'linkedin';
-  if (has('телеграм', 'telegram', 'tg', 'тг')) return 'telegram';
+  if (has('телеграм', 'telegram', 'tg', 'тг')) return 'contacts';
   if (has('связат', 'контакт', 'написать', 'созвон', 'contact', 'reach', 'hire', 'call')) return 'contacts';
   if (has('кейс', 'работ', 'проект', 'портфол', 'покажи', 'case', 'work', 'project', 'portfolio', 'show')) return 'works';
   if (has('кто', 'о себе', 'расскаж', 'опыт', 'about', 'who', 'yourself', 'experience')) return 'about';
@@ -1895,7 +1876,7 @@ $('#resetBtn').onclick = reset;
 // в ссылку кладём язык, чтобы получатель открыл сайт на том же языке
 $('#openNav').onclick = () => $('#app').classList.add('nav-open');
 $('#closeNav').onclick = $('#scrim').onclick = () => $('#app').classList.remove('nav-open');
-document.querySelector('.ctx-done a').onclick = e => { e.preventDefault(); open('telegram'); };
+document.querySelector('.ctx-done a').href = 'https://t.me/' + CONFIG.telegram;
 
 // фото профиля (если загрузится)
 if (CONFIG.photo) (() => { const im = new Image(); im.onload = () => { const a = $('#ava'); a.textContent = ''; a.classList.add('crt'); const i = document.createElement('i'); i.className = 'crt-img'; i.style.backgroundImage = `url('${CONFIG.photo}')`; a.append(i); }; im.src = CONFIG.photo; })();
@@ -1923,7 +1904,7 @@ applyStatic(); setTheme(S.theme); setSpeed(S.speed); setSound(Sound.on);
 buildNav();
 document.title = t('docTitle');
 // старые адреса кейсов ведут на новые
-const OLD_IDS = { ozonmain: 'ozon', lamoda2: 'lamoda', ozon2: 'meet' };
+const OLD_IDS = { ozonmain: 'ozon', lamoda2: 'lamoda', ozon2: 'meet', telegram: 'contacts' };
 const hashId = () => { const id = location.hash.slice(1); return OLD_IDS[id] || id; };
 const onNav = () => { const id = hashId(); const target = id && R[id] ? id : 'home'; if (target !== S.current && !(target === 'home' && S.current === 'free')) open(target); };
 window.addEventListener('hashchange', onNav);
