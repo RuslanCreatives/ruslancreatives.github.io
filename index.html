@@ -59,6 +59,9 @@ svg { flex-shrink: 0; }
 .icon-btn { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; color: var(--muted); }
 .icon-btn:hover { background: var(--soft); color: var(--text); }
 .new-chat { margin: 6px 12px 10px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--elev); font-weight: 500; }
+.new-chat { transition: background .15s, border-color .15s, transform .1s; }
+.new-chat:hover { background: var(--soft); border-color: color-mix(in srgb, var(--text) 22%, var(--line)); }
+.new-chat:active { transform: scale(.98); background: color-mix(in srgb, var(--text) 10%, var(--soft)); }
 .new-chat kbd { margin-left: auto; font: 11px var(--mono); color: var(--faint); }
 .nav { flex: 1; overflow-y: auto; padding: 4px 12px 16px; scrollbar-width: thin; }
 .group-h { display: flex; align-items: center; gap: 6px; width: 100%; padding: 14px 10px 6px; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--faint); }
@@ -255,7 +258,8 @@ svg { flex-shrink: 0; }
 /* blocks */
 .seps { display: flex; flex-direction: column; gap: 12px; margin: 28px 0 22px; }
 .seps i { display: block; border-top: 1px solid var(--line); }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 4px 0 18px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin: 4px 0 18px; }
+.stat.wide { grid-column: span 2; }
 .stat { background: var(--elev); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
 .stat b { display: block; font-size: 30px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
 .stat span { font-size: 12px; color: var(--muted); line-height: 1.35; display: block; margin-top: 6px; }
@@ -431,7 +435,7 @@ svg { flex-shrink: 0; }
       </div>
       <button class="profile-btn" id="profileBtn">
         <div class="ava" id="ava">R</div>
-        <div><div class="profile-name" data-i18n="name">Руслан</div><div class="profile-plan" data-i18n="openToOffers">Открыт к предложениям</div></div>
+        <div><div class="profile-name" data-i18n="fullName">Руслан Садыков</div><div class="profile-plan" data-i18n="openToOffers">Открыт к предложениям</div></div>
         <svg style="margin-left:auto;color:var(--faint)" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg>
       </button>
     </div>
@@ -1028,7 +1032,7 @@ const EXTRA_EN = {
 // ===== Тексты интерфейса на двух языках =====
 const I18N = {
   ru: {
-    name: 'Руслан', toHome: 'На главную', closeMenu: 'Закрыть меню', menu: 'Меню', newChat: 'Новый чат',
+    name: 'Руслан', fullName: 'Руслан Садыков', toHome: 'На главную', closeMenu: 'Закрыть меню', menu: 'Меню', newChat: 'Новый чат',
     ctx: 'Контекст изучен', ctxDone: 'Вы знаете обо мне всё. Пора созвониться →', ctxToast: 'Контекст изучен на 100%. Кажется, нам пора познакомиться',
     theme: 'Тема', light: 'Светлая', dark: 'Тёмная', auto: 'Авто', speed: 'Скорость ответа', typing: 'Печатать', instantly: 'Мгновенно',
     sounds: 'Звуки', on: 'Включены', off: 'Выключены', downloadCv: 'Скачать CV', clearHistory: 'Очистить историю', openToOffers: 'Открыт к предложениям',
@@ -1061,7 +1065,7 @@ const I18N = {
     fastToast: 'Режим «Быстро»: ответы сразу целиком', thinkToast: 'Режим «Размышление»: ответы печатаются', cleared: 'История очищена',
   },
   en: {
-    name: 'Ruslan', toHome: 'Home', closeMenu: 'Close menu', menu: 'Menu', newChat: 'New chat',
+    name: 'Ruslan', fullName: 'Ruslan Sadykov', toHome: 'Home', closeMenu: 'Close menu', menu: 'Menu', newChat: 'New chat',
     ctx: 'Context learned', ctxDone: 'You know everything about me. Time to talk →', ctxToast: 'Context 100% learned. Looks like it’s time we met',
     theme: 'Theme', light: 'Light', dark: 'Dark', auto: 'Auto', speed: 'Response speed', typing: 'Typing', instantly: 'Instant',
     sounds: 'Sounds', on: 'On', off: 'Off', downloadCv: 'Download CV', clearHistory: 'Clear history', openToOffers: 'Open to offers',
@@ -1550,7 +1554,7 @@ function renderBlock(b) {
     // разделитель: n линий через 12px
     case 'hr': return h('div', 'seps', '<i></i>'.repeat(b.n || 1));
     case 'tags': return h('div', 'tags', b.items.map(t => `<span class="tag${t.startsWith('→') ? ' hi' : ''}">${t}</span>`).join(''));
-    case 'stats': return h('div', 'stats', b.items.map(([v, suf, l]) => `<div class="stat"><b data-v="${v}" data-s="${suf}">${/^\d+$/.test(v) ? '0' : v}${suf}</b><span>${l}</span></div>`).join(''));
+    case 'stats': return h('div', 'stats', b.items.map(([v, suf, l]) => `<div class="stat${(v + suf).replace(/&lt;/g, '<').length > 7 ? ' wide' : ''}"><b data-v="${v}" data-s="${suf}">${/^\d+$/.test(v) ? '0' : v}${suf}</b><span>${l}</span></div>`).join(''));
     case 'segs': return h('div', 'segs', `<div class="seg-bar">${b.items.map(([p, , c]) => `<i style="background:${c}" data-w="${Math.max(p, 2)}">${p > 5 ? p + '%' : ''}</i>`).join('')}</div><div class="seg-leg">${b.items.map(([p, l, c]) => `<span style="--c:${c}">${l} — ${p < 2 ? '<1' : p}%</span>`).join('')}</div>`);
     case 'compare': return h('div', 'compare', `<div class="compare-h"><span>${b.title}</span><span class="mono">${b.note}</span></div>
       <div class="cmp-row"><span>${t('before')}</span><div class="tr"><i data-w="${b.from}"></i></div><b>${b.from}%</b></div>
