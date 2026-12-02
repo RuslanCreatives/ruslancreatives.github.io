@@ -540,7 +540,8 @@ const CONFIG = {
   email: 'sadykov009@yandex.ru',
   telegram: 'design_ruslan',
   linkedin: 'https://www.linkedin.com/in/ruslandesign/',
-  cv: 'https://drive.google.com/file/d/1qdI2GuxhC3_AQu0EkZ7oT15ToQs1zljL/view?usp=sharing',
+  // резюме лежат на сайте в папке cv/; берётся версия на текущем языке сайта
+  cv: { ru: 'cv/Ruslan-Sadykov-CV-RU.pdf', en: 'cv/Ruslan-Sadykov-CV-EN.pdf' },
   photo: 'img/avatar.jpg', // ссылка на фото для аватара; пусто — буква R
   // звук при переключении языка: путь к файлу (например 'audio/lang-en.mp3'); пусто — короткий синтезированный звук
   langSound: { ru: 'audio/lang-ru.m4a', en: 'audio/lang-en.m4a' },
@@ -784,7 +785,7 @@ const EXTRA_RU = {
 // h — ключ подписи группы в I18N
 const NAV = [
   { h: 'navWork', ids: ['ozon', 'lamoda', 'sber', 'simetra'] },
-  { h: 'navMore', ids: ['about', 'contacts', 'cv'], ext: { cv: '' } }, // cv — отдельная страница на этом домене, ссылку добавим позже
+  { h: 'navMore', ids: ['about', 'contacts', 'cv'], ext: { cv: () => CONFIG.cv[LANG] } }, // cv — PDF-резюме на языке сайта, открывается в новой вкладке
 ];
 const ALL = NAV.flatMap(g => g.ids);
 const isHome = id => id === 'home';
@@ -1218,7 +1219,8 @@ function buildNav() {
     g.ids.forEach(id => {
       if (g.ext && id in g.ext) { // пункт-ссылка на другую страницу
         const a = h('a', 'item ext', `<span class="dot"></span>${id.toUpperCase()}<span class="meta">${ICON.arrow}</span>`);
-        if (g.ext[id]) { a.href = g.ext[id]; a.target = '_blank'; a.rel = 'noopener'; } else a.setAttribute('aria-disabled', 'true');
+        const url = typeof g.ext[id] === 'function' ? g.ext[id]() : g.ext[id];
+        if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } else a.setAttribute('aria-disabled', 'true');
         a.dataset.id = id; a.addEventListener('click', () => markSeen(id)); // открыл CV — засчитываем в «Контекст изучен»
         return items.append(a);
       }
@@ -1851,6 +1853,8 @@ function applyStatic() {
   document.querySelectorAll('[data-i18n-title]').forEach(el => el.title = t(el.dataset.i18nTitle));
   document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
   document.querySelector('meta[name=description]').content = t('docDesc');
+  // «Скачать CV» в меню профиля: файл на языке сайта, сразу скачивается
+  const cvLink = $('#cvLink'); cvLink.href = CONFIG.cv[LANG]; cvLink.download = CONFIG.cv[LANG].split('/').pop();
   document.querySelectorAll('#langSeg button').forEach(b => { b.classList.toggle('on', b.dataset.l === LANG); b.setAttribute('aria-pressed', b.dataset.l === LANG); });
 }
 // записи грузим заранее, чтобы звук начинался сразу по клику
@@ -1888,7 +1892,6 @@ function reset() {
   S.seen.clear(); store.set('seen', []); syncNav.ready = false; closeMenus(); open('home'); toast(t('cleared'));
 }
 $('#resetBtn').onclick = reset;
-$('#cvLink').href = CONFIG.cv;
 // в ссылку кладём язык, чтобы получатель открыл сайт на том же языке
 $('#openNav').onclick = () => $('#app').classList.add('nav-open');
 $('#closeNav').onclick = $('#scrim').onclick = () => $('#app').classList.remove('nav-open');
