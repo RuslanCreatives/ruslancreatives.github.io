@@ -60,7 +60,8 @@ svg { flex-shrink: 0; }
 
 /* ---------- sidebar ---------- */
 .side { background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; z-index: 30; }
-.side-top { display: none; align-items: center; justify-content: flex-end; padding: 16px 14px 10px 18px; }
+.side-head { display: flex; align-items: center; gap: 8px; margin: 14px 12px 10px; }
+.side-head .new-chat { margin: 0; flex: 1; min-width: 0; }
 .logo { display: flex; border-radius: 8px; padding: 2px 6px 2px 0; transition: opacity .15s; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; font-size: 17px; }
 .logo:hover { opacity: .75; }
 .logo .ver { font: 500 10px var(--mono); padding: 2px 6px; border-radius: 6px; background: var(--accent); color: var(--on-accent); }
@@ -396,9 +397,15 @@ svg { flex-shrink: 0; }
   .app.nav-open .side { transform: none; }
   .app.nav-open .scrim { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 25; }
   .burger { display: grid; }
-  .side-top { display: flex; }
   .col { padding: 56px 16px 32px; }
   .burger { background: var(--bg); border: 1px solid var(--line); }
+  /* крупные кнопки открытия и закрытия меню под палец */
+  .burger { width: 44px; height: 44px; border-radius: 12px; }
+  .burger svg { width: 22px; height: 22px; }
+  #closeNav { flex-shrink: 0; background: var(--elev); }
+  .side-head { margin-top: 12px; }
+  .side-head .new-chat { min-height: 44px; }
+  .new-chat kbd { display: none; }
   .composer-wrap { padding: 0 12px; }
   .composer { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
   /* на телефоне выбор режима — выезжающая снизу панель */
@@ -424,10 +431,10 @@ svg { flex-shrink: 0; }
 <body>
 <div class="app" id="app">
   <aside class="side" id="side">
-    <div class="side-top">
+    <div class="side-head">
+      <button class="new-chat" id="newChat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="mainChat">Главный чат</span><kbd>/</kbd></button>
       <button class="icon-btn burger" id="closeNav" data-i18n-aria="closeMenu" aria-label="Закрыть меню"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <button class="new-chat" id="newChat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="mainChat">Главный чат</span><kbd>/</kbd></button>
     <nav class="nav" id="nav"></nav>
     <div class="ctx" id="ctx">
       <div class="ctx-row"><span data-i18n="ctx">Контекст изучен</span><span id="ctxNum">0%</span></div>
