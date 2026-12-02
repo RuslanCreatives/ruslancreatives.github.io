@@ -780,7 +780,8 @@ const NAV = [
 const ALL = NAV.flatMap(g => g.ids);
 const isHome = id => id === 'home';
 // отдельные контакты засчитываются во вкладку «Контакты»
-const ALIAS = { mail: 'contacts', telegram: 'contacts', linkedin: 'contacts' };
+// кейсы Ozon (Chatzone Messenger, Meet) засчитываются в «Ozon» в прогрессе «Контекст изучен»
+const ALIAS = { mail: 'contacts', telegram: 'contacts', linkedin: 'contacts', messenger: 'ozon', meet: 'ozon' };
 
 // команды: [команда, ключ подписи в I18N, действие]
 const SLASH = [
@@ -1315,7 +1316,7 @@ async function ask(text, routeId) {
   el.append(u);
   const id = routeId || route(text);
   const def = R[id] || EXTRA[id];
-  if (ALL.includes(id) || id === 'works') markSeen(id);
+  markSeen(id);
   await answer(el, id, def);
 }
 
