@@ -1263,6 +1263,8 @@ function open(id, opts = {}) {
     threads[id] = el;
   }
   showThread(id);
+  // ушли на другой кейс, пока печатался прошлый, — прошлый дописываем мгновенно, чтобы сразу начать этот
+  if (S.busy && S.busyEl !== threads[id] && !threads[id].children.length) S.stop = true;
   fillPending();
 }
 // тред открыли, пока печатался другой ответ, — догружаем его, как только модель освободится
@@ -1335,7 +1337,7 @@ async function ask(text, routeId) {
 }
 
 async function answer(el, id, def, reuse) {
-  S.busy = true; S.stop = false; stick = true; setSendState(); setChips([]);
+  S.busy = true; S.busyEl = el; S.stop = false; stick = true; setSendState(); setChips([]);
   const navItem = document.querySelector(`.item[data-id="${S.current}"]`);
   navItem && navItem.classList.add('typing');
   const wrap = reuse || h('div', 'msg-ai');
@@ -1391,7 +1393,7 @@ async function answer(el, id, def, reuse) {
   requestAnimationFrame(() => acts.classList.add('show'));
 
   navItem && navItem.classList.remove('typing');
-  S.busy = false; S.stop = false; setSendState();
+  S.busy = false; S.busyEl = null; S.stop = false; setSendState();
   if (el.classList.contains('show')) setChips(def.follow || ['about', 'works', 'contacts']);
   scrollDown();
   fillPending();
