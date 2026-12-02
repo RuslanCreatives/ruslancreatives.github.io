@@ -74,7 +74,7 @@ svg { flex-shrink: 0; }
 .item.ext .meta { display: flex; }
 .item.ext:hover .meta { color: var(--text); }
 .item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; transition: background .3s; }
-.item.seen .dot { background: var(--accent-text); }
+.item.seen .dot { background: var(--accent); }
 .item .meta { margin-left: auto; font: 11px var(--mono); color: var(--faint); }
 .item.typing .meta::after { content: '●●●'; letter-spacing: 2px; animation: blink 1s infinite; color: var(--accent-text); }
 .item.typing .meta span { display: none; }
@@ -207,6 +207,7 @@ svg { flex-shrink: 0; }
 .ph { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; aspect-ratio: 16 / 9; max-width: 100%; margin: 4px 0 18px; border: 1px dashed var(--line); border-radius: 14px; background: var(--soft); color: var(--faint); font: 12px var(--mono); }
 .shot { display: block; width: 100%; height: auto; margin: 4px 0 18px; border-radius: 14px; background: var(--soft); cursor: zoom-in; }
 .shot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.demo { display: block; width: 100%; aspect-ratio: 2 / 1; margin: 4px 0 18px; border: 0; border-radius: 14px; background: #005BFF; }
 .body h3 { margin: 26px 0 10px; font-size: 13px; font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); display: flex; align-items: center; gap: 10px; }
 .body h3::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 /* карточки кейсов внутри ответа — как на главной, без стилей текста ответа */
@@ -587,17 +588,15 @@ const R_RU = {
       { t: 'img', src: 'covers/messenger-chat.webp', w: 2400, hgt: 1613, alt: 'Chatzone Messenger: конспект треда и поле для вопроса к ИИ в правой панели' },
       { t: 'p', h: 'Но из-за технических сложностей было решено отказаться от чата в виде готовых промтов:' },
       { t: 'ol', items: ['Краткая сводка', 'Нерешённые вопросы', 'Дальнейшие действия'] },
-      { t: 'img', src: 'covers/messenger-topics.webp', w: 2400, hgt: 1800, alt: 'Chatzone Messenger: выбор темы конспекта — краткий конспект, дальнейшие действия, нерешённые вопросы' },
+      { t: 'img', src: 'covers/messenger-topics.webp?v=2', w: 2400, hgt: 1800, alt: 'Chatzone Messenger: выбор темы конспекта — краткий конспект, дальнейшие действия, нерешённые вопросы' },
       { t: 'p', h: 'Суммаризация проходила в несколько этапов и каждый раз могла занимать разное время генерации. Одна из проблем была в том, что она сначала проходила через сервер СБ (службы безопасности) Ozon, поэтому необходимо было продумать как сообщить пользователю о том, что идёт процесс суммаризации.' },
       { t: 'p', h: 'Другая проблема была в том, что на сервере не сохранялась история суммаризации и, поэтому как-то нужно было удержать пользователя на странице, чтобы он дождался ответа.' },
-      { t: 'img', src: 'covers/messenger-loading.webp', w: 2400, hgt: 1200, alt: 'Два варианта ожидания конспекта: шаги генерации не подходили из-за технических ограничений, скелетон — не информативен' },
+      { t: 'img', src: 'covers/messenger-loading.webp?v=2', w: 2400, hgt: 1200, alt: 'Два варианта ожидания конспекта: шаги генерации не подходили из-за технических ограничений, скелетон — не информативен' },
       { t: 'p', h: 'В привычном опыте уже устоялась анимация текста с переливанием скелетона, которая говорила о том, что происходит процесс генерации ответа, но мне захотелось сделать этот процесс интереснее.' },
       { t: 'p', h: 'При подготовке суммаризации я добавил десяток предзаготовленных текстов, которые пользователь мог читать при ожидании ответа' },
-      { t: 'ph' },
+      { t: 'demo', src: 'demos/messenger-loader.html', title: 'Анимация ожидания конспекта: переливающийся скелетон и сменяющиеся шутливые фразы' },
       { t: 'p', h: 'В конечном итоге пользователь получал результат суммаризации, который он мог уточнить дополнительными предподготовленными промтами' },
-      { t: 'img', src: 'covers/messenger-result.webp', w: 2400, hgt: 1800, alt: 'Chatzone Messenger: готовый краткий конспект треда с главными пунктами, участниками и кнопками оценки' },
-      { t: 'p', h: 'И оценить суммаризацию, чтобы помочь улучшить нам результат генерации' },
-      { t: 'ph' },
+      { t: 'img', src: 'covers/messenger-result.webp?v=2', w: 2400, hgt: 1800, alt: 'Chatzone Messenger: готовый краткий конспект треда с главными пунктами, участниками и кнопками оценки' },
       { t: 'tags', items: ['Web', 'Mobile', 'B2E', 'Communication', 'AI'] },
     ],
     follow: ['lamoda', 'about', 'contacts'],
@@ -777,7 +776,7 @@ const EXTRA_RU = {
   money: { think: ['Это деликатный вопрос'], blocks: [{ t: 'p', h: 'Про деньги лучше поговорить лично — так честнее для обеих сторон. Напишите в Telegram, обсудим задачи и условия.' }, { t: 'contact', kind: 'tg' }] },
   jailbreak: { think: ['Обнаружена попытка prompt injection', 'Сохраняю спокойствие'], blocks: [{ t: 'p', h: 'Хорошая попытка 🙂 Но системный промпт у меня один: <b>помочь вам нанять Руслана</b>. Кстати, то, что вы это попробовали, — отличный знак. Нам будет о чём поговорить.' }] },
   hello: { think: ['Здороваюсь'], blocks: [{ t: 'p', h: 'Привет! Рад, что заглянули. Могу рассказать о себе, показать кейсы или помочь связаться со мной — выбирайте ниже.' }] },
-  unknown: { think: ['Ищу в контексте…', 'Не нашёл точного ответа'], blocks: [{ t: 'p', h: 'Я демо-модель, обученная только на одном человеке, так что знаю немного. Но могу рассказать про опыт, работы или как связаться с настоящим Русланом — он ответит на что угодно.' }] },
+  unknown: { think: ['Ищу в контексте…', 'Не нашёл точного ответа'], blocks: [{ t: 'p', h: 'Это демо-модель, обученная только на краткой информации обо мне, так что знает она немного, но может рассказать про мой опыт, работы или как со мной связаться. Воспользуйтесь навигацией, подсказками снизу или командами в чате.' }] },
 };
 
 // h — ключ подписи группы в I18N
@@ -794,8 +793,8 @@ const ALIAS = { mail: 'contacts', telegram: 'contacts', linkedin: 'contacts' };
 // команды: [команда, ключ подписи в I18N, действие]
 const SLASH = [
   ['/about', 'cmdAbout', 'about'], ['/works', 'cmdWorks', 'works'],
-  ['/ozon', 'cmdOzon', 'ozon'], ['/messenger', 'cmdMessenger', 'messenger'], ['/lamoda', 'cmdLamoda', 'lamoda'], ['/sber', 'cmdSber', 'sber'], ['/simetra', 'cmdSimetra', 'simetra'],
-  ['/contact', 'cmdContacts', 'contacts'], ['/theme', 'cmdTheme', '!theme'], ['/clear', 'cmdClear', '!clear'],
+  ['/ozon', 'cmdOzon', 'ozon'], ['/lamoda', 'cmdLamoda', 'lamoda'], ['/sber', 'cmdSber', 'sber'], ['/simetra', 'cmdSimetra', 'simetra'],
+  ['/contact', 'cmdContacts', 'contacts'], ['/clear', 'cmdClear', '!clear'],
 ];
 
 // ===== state =====
@@ -845,17 +844,15 @@ const R_EN_TEXT = {
       { t: 'img', src: 'covers/messenger-chat.webp', w: 2400, hgt: 1613, alt: 'Chatzone Messenger: thread summary and a field for asking AI in the right panel' },
       { t: 'p', h: 'But due to technical constraints we replaced the chat with ready-made prompts:' },
       { t: 'ol', items: ['Brief summary', 'Open questions', 'Next steps'] },
-      { t: 'img', src: 'covers/messenger-topics.webp', w: 2400, hgt: 1800, alt: 'Chatzone Messenger: choosing a summary topic — brief summary, next steps, open questions' },
+      { t: 'img', src: 'covers/messenger-topics.webp?v=2', w: 2400, hgt: 1800, alt: 'Chatzone Messenger: choosing a summary topic — brief summary, next steps, open questions' },
       { t: 'p', h: 'Summarization ran in several stages, and generation time varied each time. One problem was that it first went through Ozon’s security server, so I had to figure out how to tell users that summarization was in progress.' },
       { t: 'p', h: 'Another problem was that the server didn’t keep summarization history, so we somehow had to keep users on the page until the answer arrived.' },
-      { t: 'img', src: 'covers/messenger-loading.webp', w: 2400, hgt: 1200, alt: 'Two ways to show the wait: generation steps weren’t possible due to technical constraints, and a skeleton isn’t informative' },
+      { t: 'img', src: 'covers/messenger-loading.webp?v=2', w: 2400, hgt: 1200, alt: 'Two ways to show the wait: generation steps weren’t possible due to technical constraints, and a skeleton isn’t informative' },
       { t: 'p', h: 'The familiar pattern is a shimmering skeleton animation that signals an answer is being generated, but I wanted to make the wait more interesting.' },
       { t: 'p', h: 'While a summary was being prepared, users could read a dozen pre-written texts I added for the wait' },
-      { t: 'ph' },
+      { t: 'demo', src: 'demos/messenger-loader.html?lang=en', title: 'Summary loading animation: a shimmering skeleton with rotating playful phrases' },
       { t: 'p', h: 'In the end, users got the summary and could refine it with additional ready-made prompts' },
-      { t: 'img', src: 'covers/messenger-result.webp', w: 2400, hgt: 1800, alt: 'Chatzone Messenger: a finished thread summary with key points, participants and rating buttons' },
-      { t: 'p', h: 'They could also rate the summary to help us improve the generation' },
-      { t: 'ph' },
+      { t: 'img', src: 'covers/messenger-result.webp?v=2', w: 2400, hgt: 1800, alt: 'Chatzone Messenger: a finished thread summary with key points, participants and rating buttons' },
       { t: 'tags', items: ['Web', 'Mobile', 'B2E', 'Communication', 'AI'] },
     ],
   },
@@ -1026,7 +1023,7 @@ const EXTRA_EN = {
   money: { think: ['That’s a delicate question'], blocks: [{ t: 'p', h: 'Money is better discussed in person — it’s fairer for both sides. Message me on Telegram and we’ll talk about the role and terms.' }, { t: 'contact', kind: 'tg' }] },
   jailbreak: { think: ['Prompt injection attempt detected', 'Staying calm'], blocks: [{ t: 'p', h: 'Nice try 🙂 But I only have one system prompt: <b>help you hire Ruslan</b>. By the way, the fact that you tried is a great sign. We’ll have plenty to talk about.' }] },
   hello: { think: ['Saying hi'], blocks: [{ t: 'p', h: 'Hi! Glad you stopped by. I can tell you about myself, show my cases or help you get in touch — pick below.' }] },
-  unknown: { think: ['Searching the context…', 'Couldn’t find an exact answer'], blocks: [{ t: 'p', h: 'I’m a demo model trained on just one person, so I don’t know much. But I can tell you about my experience and work, or how to reach the real Ruslan — he’ll answer anything.' }] },
+  unknown: { think: ['Searching the context…', 'Couldn’t find an exact answer'], blocks: [{ t: 'p', h: 'This is a demo model trained only on a short summary about me, so it doesn’t know much, but it can tell you about my experience, my work or how to get in touch with me. Use the navigation, the suggestions below or chat commands.' }] },
 };
 
 // ===== Тексты интерфейса на двух языках =====
@@ -1542,6 +1539,11 @@ function renderBlock(b) {
       const zoom = () => LB.open(i);
       i.onclick = zoom; i.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoom(); } };
       return i;
+    }
+    // живая анимация в iframe (отдельная страница, чтобы её стили не смешивались с сайтом)
+    case 'demo': {
+      const f = h('iframe', 'demo'); f.src = b.src; f.title = b.title || ''; f.loading = 'lazy'; f.setAttribute('scrolling', 'no');
+      return f;
     }
     // плейсхолдер картинки, пока нет скриншота
     case 'ph': return h('div', 'ph', `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>${t('ph')}</span>`);
